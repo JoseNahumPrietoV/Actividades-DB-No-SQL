@@ -1,0 +1,2 @@
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 'MATCH (n) WHERE n.titulo IS NOT NULL RETURN labels(n)[0] AS etiqueta, n.titulo AS titulo, n.creadaPor AS creadaPor'
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 'SHOW INDEXES YIELD name, type RETURN name, type'

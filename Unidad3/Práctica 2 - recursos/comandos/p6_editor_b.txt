@@ -1,0 +1,4 @@
+$u = 'editor'; $p = 'Editor2026'
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p "CREATE (s:Serie {titulo: 'Dark', creadaPor: '$u'}) RETURN s.titulo"
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p 'CREATE INDEX idx_titulo FOR (m:Pelicula) ON (m.titulo)'
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p -d system 'SHOW USERS'

@@ -1,0 +1,3 @@
+Get-Content datos.cypher
+Get-Content datos.cypher | podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 'MATCH (n) RETURN labels(n)[0] AS etiqueta, count(*) AS total'

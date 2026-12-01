@@ -1,0 +1,68 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201000117
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p6_editor_a.txt -Titulo Windows PowerShell - 10_paso6_editor_a -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso6_editor.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_20a80ab1-6795-4cc9-9572-fba6033b2f68.txt -Ancho 120 -Alto 24
+Process ID: 13484
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+$u = 'editor'; $p = 'Editor2026'; $peli = 'John Wick'
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p 'SHOW CURRENT USER'
+user, roles, passwordChangeRequired, suspended, home
+"editor", ["editor", "PUBLIC"], FALSE, FALSE, NULL
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p 'MATCH (p:Persona)-[r:ACTUO_EN]->(m:Pelicula) RETURN p.nombre, r.papel, m.titulo'
+p.nombre, r.papel, m.titulo
+"Keanu Reeves", "Neo", "The Matrix"
+"Carrie-Anne Moss", "Trinity", "The Matrix"
+"Leonardo DiCaprio", "Cobb", "Inception"
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p "CREATE (m:Pelicula {titulo: '$peli', anio: 1994}) RETURN m.titulo"
+m.titulo
+"John Wick"
+**********************
+Windows PowerShell transcript end
+End time: 20261201000129
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261201000135
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p6_editor_b.txt -Titulo Windows PowerShell - 11_paso6_editor_b -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso6_editor.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_590e2fff-524c-454f-886f-2491b3a2c824.txt -Ancho 120 -Alto 24
+Process ID: 14308
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+$u = 'editor'; $p = 'Editor2026'
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p "CREATE (s:Serie {titulo: 'Dark', creadaPor: '$u'}) RETURN s.titulo"
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p 'CREATE INDEX idx_titulo FOR (m:Pelicula) ON (m.titulo)'
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p -d system 'SHOW USERS'
+**********************
+Windows PowerShell transcript end
+End time: 20261201000147
+**********************

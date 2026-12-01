@@ -1,0 +1,74 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130235758
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p2a.txt -Titulo Windows PowerShell - 02_paso2_contenedor -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso2.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_8b1f2a5a-ca27-4303-943f-8e4854b4c0c4.txt -Ancho 120 -Alto 22
+Process ID: 2388
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+podman images docker.io/library/neo4j
+REPOSITORY               TAG              IMAGE ID      CREATED      SIZE
+docker.io/library/neo4j  5.26-enterprise  cfa99dcde272  10 days ago  946 MB
+docker.io/library/neo4j  5-community      fb2668226d73  4 weeks ago  593 MB
+PS C:\nosql\u3p2>
+podman run -d --name neo4j-rbac -p 7475:7474 -p 7688:7687 -e NEO4J_AUTH=neo4j/Practica2 -e NEO4J_ACCEPT_LICENSE_AGREEMENT=eval docker.io/library/neo4j:5.26-enterprise
+bd857bd0440f0876540df78238badaf785f6ec6ba3e4a2f0f05760edfdc80d1f
+PS C:\nosql\u3p2>
+podman ps --filter name=neo4j-rbac
+CONTAINER ID  IMAGE                                    COMMAND     CREATED      STATUS      PORTS                                                     NAMES
+bd857bd0440f  docker.io/library/neo4j:5.26-enterprise  neo4j       2 hours ago  Up 2 hours  0.0.0.0:7475->7474/tcp, 0.0.0.0:7688->7687/tcp, 7473/tcp  neo4j-rbac
+**********************
+Windows PowerShell transcript end
+End time: 20261130235800
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261130235807
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p2b.txt -Titulo Windows PowerShell - 03_paso2_version -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso2.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_da43cb8c-91f7-4d04-8e0c-6106675943c8.txt -Ancho 120 -Alto 16
+Process ID: 12624
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+do { Start-Sleep 3; podman exec neo4j-rbac cypher-shell -u neo4j -p Practica2 'RETURN 1' *> $null } until ($LASTEXITCODE -eq 0)
+podman : Connection refused (connect failed)
+At line:1 char:21
++ ... rt-Sleep 3; podman exec neo4j-rbac cypher-shell -u neo4j -p Practica2 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Connection refused (connect failed):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+podman : Connection refused (connect failed)
+At line:1 char:21
++ ... rt-Sleep 3; podman exec neo4j-rbac cypher-shell -u neo4j -p Practica2 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Connection refused (connect failed):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 'CALL dbms.components() YIELD name, versions, edition RETURN name, versions, edition'
+name, versions, edition
+"Neo4j Kernel", ["5.26.33"], "enterprise"
+**********************
+Windows PowerShell transcript end
+End time: 20261130235841
+**********************

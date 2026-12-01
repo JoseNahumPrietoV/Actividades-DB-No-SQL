@@ -1,0 +1,3 @@
+Get-Content usuarios.cypher
+Get-Content usuarios.cypher | podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system 'SHOW USERS'

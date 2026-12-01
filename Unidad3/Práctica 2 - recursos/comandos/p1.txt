@@ -1,0 +1,4 @@
+podman start neo4j
+do { Start-Sleep 3; podman exec neo4j cypher-shell -u neo4j -p password 'RETURN 1' *> $null } until ($LASTEXITCODE -eq 0)
+podman exec -i neo4j cypher-shell -u neo4j -p password 'CALL dbms.components() YIELD name, versions, edition RETURN name, versions, edition'
+podman exec -i neo4j cypher-shell -u neo4j -p password -d system 'SHOW ROLES'

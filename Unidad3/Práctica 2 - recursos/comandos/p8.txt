@@ -1,0 +1,3 @@
+podman rm -f neo4j-rbac
+podman stop neo4j
+podman ps -a --filter name=neo4j --format "{{.Names}}  {{.Status}}"

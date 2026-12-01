@@ -1,0 +1,34 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201000303
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p8.txt -Titulo Windows PowerShell - 15_limpieza -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\limpieza.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_745151da-f6c7-44cc-8c63-502774257e7b.txt -Ancho 120 -Alto 14
+Process ID: 7360
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+podman rm -f neo4j-rbac
+neo4j-rbac
+PS C:\nosql\u3p2>
+podman stop neo4j
+neo4j
+PS C:\nosql\u3p2>
+podman ps -a --filter name=neo4j --format "{{.Names}}  {{.Status}}"
+neo4j  Exited (137) 2 hours ago
+neo4j-1  Exited (0) 10 days ago
+neo4j-2  Exited (0) 10 days ago
+neo4j-3  Exited (0) 10 days ago
+**********************
+Windows PowerShell transcript end
+End time: 20261201000324
+**********************

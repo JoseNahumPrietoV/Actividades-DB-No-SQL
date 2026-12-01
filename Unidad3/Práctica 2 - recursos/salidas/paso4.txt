@@ -1,0 +1,43 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130235926
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p4.txt -Titulo Windows PowerShell - 06_paso4_datos -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso4.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_e3f8d663-4990-4cd5-8f37-9970456f2214.txt -Ancho 120 -Alto 30
+Process ID: 14088
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+Get-Content datos.cypher
+CREATE (matrix:Pelicula {titulo: 'The Matrix', anio: 1999}),
+       (inception:Pelicula {titulo: 'Inception', anio: 2010}),
+       (keanu:Persona {nombre: 'Keanu Reeves'}),
+       (carrie:Persona {nombre: 'Carrie-Anne Moss'}),
+       (leo:Persona {nombre: 'Leonardo DiCaprio'}),
+       (lana:Persona {nombre: 'Lana Wachowski'}),
+       (nolan:Persona {nombre: 'Christopher Nolan'}),
+       (keanu)-[:ACTUO_EN {papel: 'Neo'}]->(matrix),
+       (carrie)-[:ACTUO_EN {papel: 'Trinity'}]->(matrix),
+       (leo)-[:ACTUO_EN {papel: 'Cobb'}]->(inception),
+       (lana)-[:DIRIGIO]->(matrix),
+       (nolan)-[:DIRIGIO]->(inception);
+PS C:\nosql\u3p2>
+Get-Content datos.cypher | podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 'MATCH (n) RETURN labels(n)[0] AS etiqueta, count(*) AS total'
+etiqueta, total
+"Pelicula", 2
+"Persona", 5
+**********************
+Windows PowerShell transcript end
+End time: 20261130235942
+**********************

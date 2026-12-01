@@ -1,0 +1,12 @@
+CREATE (matrix:Pelicula {titulo: 'The Matrix', anio: 1999}),
+       (inception:Pelicula {titulo: 'Inception', anio: 2010}),
+       (keanu:Persona {nombre: 'Keanu Reeves'}),
+       (carrie:Persona {nombre: 'Carrie-Anne Moss'}),
+       (leo:Persona {nombre: 'Leonardo DiCaprio'}),
+       (lana:Persona {nombre: 'Lana Wachowski'}),
+       (nolan:Persona {nombre: 'Christopher Nolan'}),
+       (keanu)-[:ACTUO_EN {papel: 'Neo'}]->(matrix),
+       (carrie)-[:ACTUO_EN {papel: 'Trinity'}]->(matrix),
+       (leo)-[:ACTUO_EN {papel: 'Cobb'}]->(inception),
+       (lana)-[:DIRIGIO]->(matrix),
+       (nolan)-[:DIRIGIO]->(inception);

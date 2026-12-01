@@ -1,0 +1,2 @@
+do { Start-Sleep 3; podman exec neo4j-rbac cypher-shell -u neo4j -p Practica2 'RETURN 1' *> $null } until ($LASTEXITCODE -eq 0)
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 'CALL dbms.components() YIELD name, versions, edition RETURN name, versions, edition'

@@ -1,0 +1,4 @@
+$u = 'editor'; $p = 'Editor2026'; $peli = 'John Wick'
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p 'SHOW CURRENT USER'
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p 'MATCH (p:Persona)-[r:ACTUO_EN]->(m:Pelicula) RETURN p.nombre, r.papel, m.titulo'
+podman exec -i neo4j-rbac cypher-shell -u $u -p $p "CREATE (m:Pelicula {titulo: '$peli', anio: 1994}) RETURN m.titulo"

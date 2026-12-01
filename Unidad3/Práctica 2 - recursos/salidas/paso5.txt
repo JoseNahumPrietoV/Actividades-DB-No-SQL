@@ -1,0 +1,39 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130235949
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p5.txt -Titulo Windows PowerShell - 07_paso5_usuarios -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso5.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_3e8008c1-770a-4a92-b7b6-93b6ce27bf79.txt -Ancho 120 -Alto 26
+Process ID: 13860
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+Get-Content usuarios.cypher
+CREATE USER lector SET PASSWORD 'Lector2026' CHANGE NOT REQUIRED;
+CREATE USER editor SET PASSWORD 'Editor2026' CHANGE NOT REQUIRED;
+CREATE USER publicador SET PASSWORD 'Publicador2026' CHANGE NOT REQUIRED;
+GRANT ROLE reader TO lector;
+GRANT ROLE editor TO editor;
+GRANT ROLE publisher TO publicador;
+PS C:\nosql\u3p2>
+Get-Content usuarios.cypher | podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system 'SHOW USERS'
+user, roles, passwordChangeRequired, suspended, home
+"editor", ["editor", "PUBLIC"], FALSE, FALSE, NULL
+"lector", ["reader", "PUBLIC"], FALSE, FALSE, NULL
+"neo4j", ["admin", "PUBLIC"], FALSE, FALSE, NULL
+"publicador", ["publisher", "PUBLIC"], FALSE, FALSE, NULL
+**********************
+Windows PowerShell transcript end
+End time: 20261201000004
+**********************

@@ -1,0 +1,2 @@
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system 'SHOW ROLES'
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system 'SHOW ROLE reader PRIVILEGES AS COMMANDS'

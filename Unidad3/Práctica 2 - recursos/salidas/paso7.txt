@@ -1,0 +1,35 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201000227
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p7.txt -Titulo Windows PowerShell - 14_paso7_verificacion -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso7.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_34cdd2e7-51d1-43db-afec-b9d7201a1661.txt -Ancho 120 -Alto 22
+Process ID: 13492
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 'MATCH (n) WHERE n.titulo IS NOT NULL RETURN labels(n)[0] AS etiqueta, n.titulo AS titulo, n.creadaPor AS creadaPor'
+etiqueta, titulo, creadaPor
+"Pelicula", "The Matrix", NULL
+"Pelicula", "Inception", NULL
+"Pelicula", "John Wick", NULL
+"Pelicula", "Point Break", NULL
+"Serie", "Dark", "publicador"
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 'SHOW INDEXES YIELD name, type RETURN name, type'
+name, type
+"index_343aff4e", "LOOKUP"
+"index_f7700477", "LOOKUP"
+**********************
+Windows PowerShell transcript end
+End time: 20261201000236
+**********************

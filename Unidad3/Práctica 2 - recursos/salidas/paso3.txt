@@ -1,0 +1,80 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130235847
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p3a.txt -Titulo Windows PowerShell - 04_paso3_roles -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso3.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_cfd7c5f2-5968-4bb9-b62d-c99e20e80059.txt -Ancho 120 -Alto 40
+Process ID: 7108
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system 'SHOW ROLES'
+role
+"PUBLIC"
+"admin"
+"architect"
+"editor"
+"publisher"
+"reader"
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system 'SHOW ROLE reader PRIVILEGES AS COMMANDS'
+command
+"GRANT ACCESS ON DATABASE * TO `reader`"
+"GRANT MATCH {*} ON GRAPH * NODE * TO `reader`"
+"GRANT MATCH {*} ON GRAPH * RELATIONSHIP * TO `reader`"
+"GRANT SHOW CONSTRAINT ON DATABASE * TO `reader`"
+"GRANT SHOW INDEX ON DATABASE * TO `reader`"
+**********************
+Windows PowerShell transcript end
+End time: 20261130235900
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261130235905
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p3b.txt -Titulo Windows PowerShell - 05_paso3_editor_publisher -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso3.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_28c50db1-757d-40b0-a250-9832744e7c43.txt -Ancho 120 -Alto 40
+Process ID: 8008
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system 'SHOW ROLE editor PRIVILEGES AS COMMANDS'
+command
+"GRANT ACCESS ON DATABASE * TO `editor`"
+"GRANT MATCH {*} ON GRAPH * NODE * TO `editor`"
+"GRANT MATCH {*} ON GRAPH * RELATIONSHIP * TO `editor`"
+"GRANT SHOW CONSTRAINT ON DATABASE * TO `editor`"
+"GRANT SHOW INDEX ON DATABASE * TO `editor`"
+"GRANT WRITE ON GRAPH * TO `editor`"
+PS C:\nosql\u3p2>
+podman exec -i neo4j-rbac cypher-shell -u neo4j -p Practica2 -d system 'SHOW ROLE publisher PRIVILEGES AS COMMANDS'
+command
+"GRANT ACCESS ON DATABASE * TO `publisher`"
+"GRANT MATCH {*} ON GRAPH * NODE * TO `publisher`"
+"GRANT MATCH {*} ON GRAPH * RELATIONSHIP * TO `publisher`"
+"GRANT NAME MANAGEMENT ON DATABASE * TO `publisher`"
+"GRANT SHOW CONSTRAINT ON DATABASE * TO `publisher`"
+"GRANT SHOW INDEX ON DATABASE * TO `publisher`"
+"GRANT WRITE ON GRAPH * TO `publisher`"
+**********************
+Windows PowerShell transcript end
+End time: 20261130235920
+**********************

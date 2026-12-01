@@ -1,0 +1,45 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130235718
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\comandos\p1.txt -Titulo Windows PowerShell - 01_paso1_community -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 2 - recursos\salidas\paso1.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_1cc9f3bc-d205-49e7-a3d1-99de976832d5.txt -Ancho 120 -Alto 24
+Process ID: 11780
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p2>
+podman start neo4j
+neo4j
+PS C:\nosql\u3p2>
+do { Start-Sleep 3; podman exec neo4j cypher-shell -u neo4j -p password 'RETURN 1' *> $null } until ($LASTEXITCODE -eq 0)
+podman : Connection refused (connect failed)
+At line:1 char:21
++ ... rt-Sleep 3; podman exec neo4j cypher-shell -u neo4j -p password 'RETU ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Connection refused (connect failed):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+podman : Connection refused (connect failed)
+At line:1 char:21
++ ... rt-Sleep 3; podman exec neo4j cypher-shell -u neo4j -p password 'RETU ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Connection refused (connect failed):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+PS C:\nosql\u3p2>
+podman exec -i neo4j cypher-shell -u neo4j -p password 'CALL dbms.components() YIELD name, versions, edition RETURN name, versions, edition'
+name, versions, edition
+"Neo4j Kernel", ["5.26.32"], "community"
+PS C:\nosql\u3p2>
+podman exec -i neo4j cypher-shell -u neo4j -p password -d system 'SHOW ROLES'
+**********************
+Windows PowerShell transcript end
+End time: 20261130235752
+**********************
