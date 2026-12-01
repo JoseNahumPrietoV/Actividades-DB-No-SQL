@@ -1,0 +1,2 @@
+Get-Content .\prueba_consultas.ps1 | Select-Object -First 4
+.\prueba_consultas.ps1

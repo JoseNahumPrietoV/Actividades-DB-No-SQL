@@ -1,0 +1,5 @@
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1001, nombre: 'Juan Perez'})"
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1002, nombre: 'Maria Lopez'})"
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a'
+podman exec -i neo4j-2 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'
+podman exec -i neo4j-3 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'

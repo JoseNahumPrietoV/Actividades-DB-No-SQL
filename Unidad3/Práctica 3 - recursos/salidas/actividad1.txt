@@ -1,0 +1,34 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001935
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c11.txt -Titulo Windows PowerShell - 11_actividad1_show_databases -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\actividad1.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_ab55756d-acf1-4f5c-898c-8b2e022c5f69.txt -Ancho 175 -Alto 20
+Process ID: 2340
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 'SHOW DATABASES'
+name, type, aliases, access, address, role, writer, requestedStatus, currentStatus, statusMessage, default, home, constituents
+"neo4j", "standard", [], "read-write", "neo4j-1:7687", "primary", FALSE, "online", "online", "", TRUE, TRUE, []
+"neo4j", "standard", [], "read-write", "neo4j-3:7687", "primary", FALSE, "online", "online", "", TRUE, TRUE, []
+"neo4j", "standard", [], "read-write", "neo4j-2:7687", "primary", TRUE, "online", "online", "", TRUE, TRUE, []
+"system", "system", [], "read-write", "neo4j-2:7687", "primary", TRUE, "online", "online", "", FALSE, FALSE, []
+"system", "system", [], "read-write", "neo4j-1:7687", "primary", FALSE, "online", "online", "", FALSE, FALSE, []
+"system", "system", [], "read-write", "neo4j-3:7687", "primary", FALSE, "online", "online", "", FALSE, FALSE, []
+"universidad", "standard", [], "read-write", "neo4j-1:7687", "primary", FALSE, "online", "online", "", FALSE, FALSE, []
+"universidad", "standard", [], "read-write", "neo4j-2:7687", "primary", FALSE, "online", "online", "", FALSE, FALSE, []
+"universidad", "standard", [], "read-write", "neo4j-3:7687", "primary", TRUE, "online", "online", "", FALSE, FALSE, []
+**********************
+Windows PowerShell transcript end
+End time: 20261201001940
+**********************

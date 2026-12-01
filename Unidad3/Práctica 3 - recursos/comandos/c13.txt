@@ -1,0 +1,4 @@
+podman start neo4j-1 neo4j-2 neo4j-3
+do { Start-Sleep 3; $n = podman exec neo4j-1 cypher-shell -u neo4j -p password123 -d system --format plain 'SHOW DATABASE universidad YIELD currentStatus WHERE currentStatus = ''online'' RETURN count(*)' 2>$null | Select-Object -Last 1 } until ($n -eq '3')
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (p:Prueba) DETACH DELETE p RETURN count(*) AS pruebas_borradas'
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'SHOW DATABASE universidad YIELD address, role, writer, currentStatus RETURN address, role, writer, currentStatus'

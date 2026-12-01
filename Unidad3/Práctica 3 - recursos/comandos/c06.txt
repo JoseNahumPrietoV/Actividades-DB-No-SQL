@@ -1,0 +1,2 @@
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'CREATE DATABASE universidad WAIT'
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'SHOW DATABASES YIELD name, address, role, writer, currentStatus RETURN name, address, role, writer, currentStatus'

@@ -1,0 +1,5 @@
+podman start neo4j-1
+do { Start-Sleep 3; podman exec neo4j-1 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'RETURN 1' *> $null } until ($LASTEXITCODE -eq 0)
+podman logs --tail 6 neo4j-1
+podman exec -i neo4j-1 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'SHOW DATABASE universidad YIELD address, role, writer, currentStatus RETURN address, role, writer, currentStatus'

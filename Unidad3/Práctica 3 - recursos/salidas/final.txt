@@ -1,0 +1,42 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201002625
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c17.txt -Titulo Windows PowerShell - 17_detener_cluster -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\final.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_db1b94df-18df-4cd1-87ae-6ddd69c189c8.txt -Ancho 120 -Alto 24
+Process ID: 12544
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman stop -t 60 neo4j-1 neo4j-2 neo4j-3
+neo4j-1
+neo4j-2
+neo4j-3
+PS C:\nosql\u3p3>
+podman ps -a --filter name=neo4j-[123] --format "table {{.Names}}\t{{.Status}}"
+NAMES             STATUS
+neo4j-1-anterior  Exited (0) 10 days ago
+neo4j-2-anterior  Exited (0) 10 days ago
+neo4j-3-anterior  Exited (0) 10 days ago
+neo4j-1           Exited (0) 2 hours ago
+neo4j-2           Exited (0) 2 hours ago
+neo4j-3           Exited (0) 2 hours ago
+PS C:\nosql\u3p3>
+podman volume ls --filter name=neo4j-
+DRIVER      VOLUME NAME
+local       neo4j-1-data
+local       neo4j-2-data
+local       neo4j-3-data
+**********************
+Windows PowerShell transcript end
+End time: 20261201002718
+**********************

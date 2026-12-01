@@ -1,0 +1,85 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001945
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c12.txt -Titulo Windows PowerShell - 12_actividad3_consultas -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\actividad3.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_fcd4284d-af45-454c-9309-138e1aa8255a.txt -Ancho 120 -Alto 30
+Process ID: 7460
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+Get-Content .\prueba_consultas.ps1 | Select-Object -First 4
+# Actividad 3: impacto de apagar un nodo durante las consultas.
+# Busca el lider de la base 'universidad', lanza consultas (escritura + lectura)
+# cada vez desde un nodo que no es el lider y, a los 6 segundos, detiene al lider.
+param([int]$Vueltas = 16)
+PS C:\nosql\u3p3>
+.\prueba_consultas.ps1
+Lider de 'universidad': neo4j-3    Las consultas se envian desde: neo4j-1
+00:19:52  consulta  1  OK      5355 ms  alumnos=3
+00:19:58  consulta  2  OK      4050 ms  alumnos=3
+00:20:02  consulta  3  OK      6157 ms  alumnos=3
+00:20:08  consulta  4  OK      4092 ms  alumnos=3
+00:20:12  consulta  5  OK     34048 ms  alumnos=3
+00:20:46  consulta  6  OK      4847 ms  alumnos=3
+00:20:51  consulta  7  OK      4743 ms  alumnos=3
+00:20:56  consulta  8  OK      4110 ms  alumnos=3
+00:21:00  consulta  9  OK      4260 ms  alumnos=3
+00:21:04  consulta 10  OK      4064 ms  alumnos=3
+00:21:08  consulta 11  OK      4571 ms  alumnos=3
+00:21:13  consulta 12  OK      4810 ms  alumnos=3
+00:21:17  consulta 13  OK      4430 ms  alumnos=3
+00:21:22  consulta 14  OK      4749 ms  alumnos=3
+00:21:27  consulta 15  OK      4883 ms  alumnos=3
+00:21:32  consulta 16  OK      5235 ms  alumnos=3
+00:20:02 inicio de 'podman stop neo4j-3', termino 00:20:14
+**********************
+Windows PowerShell transcript end
+End time: 20261201002137
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261201002143
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c13.txt -Titulo Windows PowerShell - 13_actividad3_restauracion -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\actividad3.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_94b2369d-f337-4631-82e2-5940b7ea650b.txt -Ancho 120 -Alto 24
+Process ID: 12848
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman start neo4j-1 neo4j-2 neo4j-3
+neo4j-3
+PS C:\nosql\u3p3>
+do { Start-Sleep 3; $n = podman exec neo4j-1 cypher-shell -u neo4j -p password123 -d system --format plain 'SHOW DATABASE universidad YIELD currentStatus WHERE currentStatus = ''online'' RETURN count(*)' 2>$null | Select-Object -Last 1 } until ($n -eq '3')
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (p:Prueba) DETACH DELETE p RETURN count(*) AS pruebas_borradas'
+pruebas_borradas
+16
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'SHOW DATABASE universidad YIELD address, role, writer, currentStatus RETURN address, role, writer, currentStatus'
+address, role, writer, currentStatus
+"neo4j-3:7687", "primary", FALSE, "online"
+"neo4j-2:7687", "primary", FALSE, "online"
+"neo4j-1:7687", "primary", TRUE, "online"
+**********************
+Windows PowerShell transcript end
+End time: 20261201002228
+**********************

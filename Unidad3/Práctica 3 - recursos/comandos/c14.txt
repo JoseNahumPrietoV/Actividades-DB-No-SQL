@@ -1,0 +1,4 @@
+podman stop neo4j-2 neo4j-3
+podman ps --filter name=neo4j-[123]$ --format "table {{.Names}}\t{{.Status}}"
+podman exec -i neo4j-1 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN count(a) AS alumnos'
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1004, nombre: 'Ana'})"

@@ -1,0 +1,80 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001319
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c03.txt -Titulo Windows PowerShell - 03_nodos -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\parte4_6.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_4d5050fa-10b5-4aea-96a2-2e77a7008564.txt -Ancho 120 -Alto 40
+Process ID: 7872
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman run -d --name neo4j-1 --hostname neo4j-1 --network neo4j-cluster -p 7474:7474 -p 7687:7687 -e NEO4J_ACCEPT_LICENSE_AGREEMENT=eval -e NEO4J_AUTH=neo4j/password123 -e NEO4J_server_memory_heap_max__size=512m -e NEO4J_server_memory_pagecache_size=256m -e NEO4J_server_default__advertised__address=neo4j-1 -e NEO4J_initial_dbms_default__primaries__count=3 -e NEO4J_dbms_cluster_discovery_version=V2_ONLY -e NEO4J_dbms_cluster_discovery_v2_endpoints=neo4j-1:6000,neo4j-2:6000,neo4j-3:6000 -v neo4j-1-data:/data docker.io/library/neo4j:5.26-enterprise
+720f95f467a2d33f4e7339179a6ade2684628a435cc5daf61d0a9a4878dc517d
+PS C:\nosql\u3p3>
+podman run -d --name neo4j-2 --hostname neo4j-2 --network neo4j-cluster -e NEO4J_ACCEPT_LICENSE_AGREEMENT=eval -e NEO4J_AUTH=neo4j/password123 -e NEO4J_server_memory_heap_max__size=512m -e NEO4J_server_memory_pagecache_size=256m -e NEO4J_server_default__advertised__address=neo4j-2 -e NEO4J_initial_dbms_default__primaries__count=3 -e NEO4J_dbms_cluster_discovery_version=V2_ONLY -e NEO4J_dbms_cluster_discovery_v2_endpoints=neo4j-1:6000,neo4j-2:6000,neo4j-3:6000 -v neo4j-2-data:/data docker.io/library/neo4j:5.26-enterprise
+cea1dc439584e08e313d65656040ebd0d2f177cfd7589b5a5f225c913ca24618
+PS C:\nosql\u3p3>
+podman run -d --name neo4j-3 --hostname neo4j-3 --network neo4j-cluster -e NEO4J_ACCEPT_LICENSE_AGREEMENT=eval -e NEO4J_AUTH=neo4j/password123 -e NEO4J_server_memory_heap_max__size=512m -e NEO4J_server_memory_pagecache_size=256m -e NEO4J_server_default__advertised__address=neo4j-3 -e NEO4J_initial_dbms_default__primaries__count=3 -e NEO4J_dbms_cluster_discovery_version=V2_ONLY -e NEO4J_dbms_cluster_discovery_v2_endpoints=neo4j-1:6000,neo4j-2:6000,neo4j-3:6000 -v neo4j-3-data:/data docker.io/library/neo4j:5.26-enterprise
+74684caa4f61e397064ba2d1626c7ed4359c95c5951a2eec7ba99ff69d1aff9f
+PS C:\nosql\u3p3>
+podman ps --filter name=neo4j-[123]$ --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+NAMES       STATUS      PORTS
+neo4j-1     Up 2 hours  0.0.0.0:7474->7474/tcp, 0.0.0.0:7687->7687/tcp, 7473/tcp
+neo4j-2     Up 2 hours  7473-7474/tcp, 7687/tcp
+neo4j-3     Up 2 hours  7473-7474/tcp, 7687/tcp
+**********************
+Windows PowerShell transcript end
+End time: 20261201001323
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261201001453
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c04.txt -Titulo Windows PowerShell - 04_cluster_formado -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\parte4_6.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_c04193f1-5874-462f-8360-8b51562bfaec.txt -Ancho 120 -Alto 36
+Process ID: 13624
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman ps --filter name=neo4j-[123]$ --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+NAMES       STATUS      PORTS
+neo4j-1     Up 2 hours  0.0.0.0:7474->7474/tcp, 0.0.0.0:7687->7687/tcp, 7473/tcp
+neo4j-2     Up 2 hours  7473-7474/tcp, 7687/tcp
+neo4j-3     Up 2 hours  7473-7474/tcp, 7687/tcp
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'SHOW SERVERS YIELD name, address, state, health, hosting RETURN address, state, health, hosting'
+address, state, health, hosting
+"neo4j-2:7687", "Enabled", "Available", ["neo4j", "system"]
+"neo4j-1:7687", "Enabled", "Available", ["neo4j", "system"]
+"neo4j-3:7687", "Enabled", "Available", ["neo4j", "system"]
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'SHOW DATABASES YIELD name, address, role, writer, currentStatus RETURN name, address, role, writer, currentStatus'
+name, address, role, writer, currentStatus
+"neo4j", "neo4j-3:7687", "primary", FALSE, "online"
+"neo4j", "neo4j-1:7687", "primary", TRUE, "online"
+"neo4j", "neo4j-2:7687", "primary", FALSE, "online"
+"system", "neo4j-1:7687", "primary", TRUE, "online"
+"system", "neo4j-3:7687", "primary", FALSE, "online"
+"system", "neo4j-2:7687", "primary", FALSE, "online"
+**********************
+Windows PowerShell transcript end
+End time: 20261201001502
+**********************

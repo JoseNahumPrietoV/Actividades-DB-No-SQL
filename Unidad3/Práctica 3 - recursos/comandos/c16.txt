@@ -1,0 +1,5 @@
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (a:Alumno {matricula: 1004}) RETURN elementId(a) AS id, a.nombre'
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (a:Alumno {matricula: 1004}) WITH a ORDER BY elementId(a) SKIP 1 DETACH DELETE a RETURN count(*) AS duplicados_borrados'
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'CREATE CONSTRAINT alumno_matricula IF NOT EXISTS FOR (a:Alumno) REQUIRE a.matricula IS UNIQUE'
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1004, nombre: 'Ana'})"
+podman exec -i neo4j-3 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre ORDER BY a.matricula'

@@ -1,0 +1,61 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001826
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c10.txt -Titulo Windows PowerShell - 10_recuperacion -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\parte12.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_521c94bc-116a-41e1-9860-9391c6851480.txt -Ancho 120 -Alto 36
+Process ID: 3868
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman start neo4j-1
+neo4j-1
+PS C:\nosql\u3p3>
+do { Start-Sleep 3; podman exec neo4j-1 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'RETURN 1' *> $null } until ($LASTEXITCODE -eq 0)
+podman : Unable to connect to localhost:7687, ensure the database is running and that there is a working network 
+connection to it.
+At line:1 char:21
++ ... rt-Sleep 3; podman exec neo4j-1 cypher-shell -a bolt://localhost:7687 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to conne...nnection to it.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+podman : Unable to connect to localhost:7687, ensure the database is running and that there is a working network 
+connection to it.
+At line:1 char:21
++ ... rt-Sleep 3; podman exec neo4j-1 cypher-shell -a bolt://localhost:7687 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to conne...nnection to it.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+PS C:\nosql\u3p3>
+podman logs --tail 6 neo4j-1
+2026-12-01 06:18:56.097+0000 INFO  HTTP enabled on 0.0.0.0:7474.
+2026-12-01 06:18:56.099+0000 INFO  Remote interface available at http://neo4j-1:7474/
+2026-12-01 06:18:56.105+0000 INFO  id: C7B40DD450F4F54A59A8205FFC81F4C771E9FA6B2D7C18CC32AC75E3C35C996E
+2026-12-01 06:18:56.106+0000 INFO  name: system
+2026-12-01 06:18:56.107+0000 INFO  creationDate: 2026-12-01T06:14:03.031Z
+2026-12-01 06:18:56.107+0000 INFO  Started.
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'
+a.matricula, a.nombre
+1001, "Juan Perez"
+1002, "Maria Lopez"
+1003, "Pedro"
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'SHOW DATABASE universidad YIELD address, role, writer, currentStatus RETURN address, role, writer, currentStatus'
+address, role, writer, currentStatus
+"neo4j-1:7687", "primary", FALSE, "online"
+"neo4j-2:7687", "primary", FALSE, "online"
+"neo4j-3:7687", "primary", TRUE, "online"
+**********************
+Windows PowerShell transcript end
+End time: 20261201001906
+**********************

@@ -1,0 +1,46 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001741
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c09.txt -Titulo Windows PowerShell - 09_fallo_nodo -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\parte11.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_e51519d0-c0e2-412e-bcca-e74571c8182f.txt -Ancho 120 -Alto 36
+Process ID: 9320
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman stop neo4j-1
+neo4j-1
+PS C:\nosql\u3p3>
+podman ps --filter name=neo4j-[123]$ --format "table {{.Names}}\t{{.Status}}"
+NAMES       STATUS
+neo4j-2     Up 2 hours
+neo4j-3     Up 2 hours
+PS C:\nosql\u3p3>
+do { Start-Sleep 2; $w = podman exec neo4j-2 cypher-shell -u neo4j -p password123 -d system --format plain 'SHOW DATABASE universidad YIELD address, writer WHERE writer RETURN address' 2>$null } until ($w -match 'neo4j-[23]')
+PS C:\nosql\u3p3>
+podman exec -i neo4j-2 cypher-shell -u neo4j -p password123 -d system 'SHOW DATABASE universidad YIELD address, role, writer, currentStatus RETURN address, role, writer, currentStatus'
+address, role, writer, currentStatus
+"neo4j-2:7687", "primary", FALSE, "online"
+NULL, "primary", FALSE, "unknown"
+"neo4j-3:7687", "primary", TRUE, "online"
+PS C:\nosql\u3p3>
+podman exec -i neo4j-2 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1003, nombre: 'Pedro'})"
+PS C:\nosql\u3p3>
+podman exec -i neo4j-3 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'
+a.matricula, a.nombre
+1001, "Juan Perez"
+1002, "Maria Lopez"
+1003, "Pedro"
+**********************
+Windows PowerShell transcript end
+End time: 20261201001820
+**********************

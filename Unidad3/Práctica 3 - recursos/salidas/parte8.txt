@@ -1,0 +1,40 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001514
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c06.txt -Titulo Windows PowerShell - 06_base_universidad -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\parte8.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_9bcd60c7-c692-450d-a501-420a342846a0.txt -Ancho 120 -Alto 36
+Process ID: 12900
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'CREATE DATABASE universidad WAIT'
+address, state, message, success
+"neo4j-3:7687", "CaughtUp", "caught up", TRUE
+"neo4j-2:7687", "CaughtUp", "caught up", TRUE
+"neo4j-1:7687", "CaughtUp", "caught up", TRUE
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d system 'SHOW DATABASES YIELD name, address, role, writer, currentStatus RETURN name, address, role, writer, currentStatus'
+name, address, role, writer, currentStatus
+"neo4j", "neo4j-3:7687", "primary", TRUE, "online"
+"neo4j", "neo4j-1:7687", "primary", FALSE, "online"
+"neo4j", "neo4j-2:7687", "primary", FALSE, "online"
+"system", "neo4j-1:7687", "primary", TRUE, "online"
+"system", "neo4j-3:7687", "primary", FALSE, "online"
+"system", "neo4j-2:7687", "primary", FALSE, "online"
+"universidad", "neo4j-2:7687", "primary", FALSE, "online"
+"universidad", "neo4j-1:7687", "primary", TRUE, "online"
+"universidad", "neo4j-3:7687", "primary", FALSE, "online"
+**********************
+Windows PowerShell transcript end
+End time: 20261201001528
+**********************

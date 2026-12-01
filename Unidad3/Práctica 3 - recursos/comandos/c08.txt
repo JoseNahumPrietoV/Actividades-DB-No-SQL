@@ -1,0 +1,3 @@
+podman stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.NetIO}}\t{{.BlockIO}}\t{{.PIDs}}" neo4j-1 neo4j-2 neo4j-3
+podman logs --tail 8 neo4j-1
+podman inspect neo4j-1 --format "Imagen: {{.ImageName}}`nHostname: {{.Config.Hostname}}`nIP: {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}`nVolumen: {{range .Mounts}}{{.Name}} -> {{.Destination}}; {{end}}`nReinicios: {{.RestartCount}}  Estado: {{.State.Status}}"

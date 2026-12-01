@@ -1,0 +1,41 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001534
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c07.txt -Titulo Windows PowerShell - 07_insertar_consultar -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\parte9.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_cc1fa2fe-125c-46cf-8e2c-57de97eb0370.txt -Ancho 120 -Alto 36
+Process ID: 7792
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1001, nombre: 'Juan Perez'})"
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1002, nombre: 'Maria Lopez'})"
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a'
+a
+(:Alumno {matricula: 1001, nombre: "Juan Perez"})
+(:Alumno {matricula: 1002, nombre: "Maria Lopez"})
+PS C:\nosql\u3p3>
+podman exec -i neo4j-2 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'
+a.matricula, a.nombre
+1001, "Juan Perez"
+1002, "Maria Lopez"
+PS C:\nosql\u3p3>
+podman exec -i neo4j-3 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'
+a.matricula, a.nombre
+1001, "Juan Perez"
+1002, "Maria Lopez"
+**********************
+Windows PowerShell transcript end
+End time: 20261201001559
+**********************

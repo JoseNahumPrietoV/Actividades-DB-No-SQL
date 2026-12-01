@@ -1,0 +1,3 @@
+podman --version
+podman info --format "Servidor: {{.Host.Hostname}} | SO: {{.Host.Distribution.Distribution}} | Kernel: {{.Host.Kernel}} | CPUs: {{.Host.CPUs}} | RAM: {{.Host.MemTotal}} bytes | Podman servidor: {{.Version.Version}}"
+podman system connection list

@@ -1,0 +1,6 @@
+podman network ls
+podman network inspect neo4j-cluster --format "Red: {{.Name}} | Subred: {{range .Subnets}}{{.Subnet}} gateway {{.Gateway}}{{end}} | DNS: {{.DNSEnabled}}"
+podman volume create neo4j-1-data
+podman volume create neo4j-2-data
+podman volume create neo4j-3-data
+podman volume ls --filter name=neo4j-

@@ -1,0 +1,2 @@
+Invoke-RestMethod http://172.22.0.1:7474 | Format-List
+(Invoke-WebRequest -UseBasicParsing http://172.22.0.1:7474/browser/).StatusCode

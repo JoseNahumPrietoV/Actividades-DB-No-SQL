@@ -1,0 +1,41 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001508
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c05.txt -Titulo Windows PowerShell - 05_navegador -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\parte7.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_cf8c242c-f6c3-481b-be9e-b6542efa4422.txt -Ancho 120 -Alto 30
+Process ID: 8064
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+Invoke-RestMethod http://172.22.0.1:7474 | Format-List
+
+
+bolt_routing  : neo4j://neo4j-1:7687
+query         : http://172.22.0.1:7474/db/{databaseName}/query/v2
+dbms/cluster  : http://172.22.0.1:7474/dbms/cluster
+db/cluster    : http://172.22.0.1:7474/db/{databaseName}/cluster
+transaction   : http://172.22.0.1:7474/db/{databaseName}/tx
+bolt_direct   : bolt://neo4j-1:7687
+neo4j_version : 5.26.33
+neo4j_edition : enterprise
+auth_config   : @{oidc_providers=System.Object[]}
+
+
+
+PS C:\nosql\u3p3>
+(Invoke-WebRequest -UseBasicParsing http://172.22.0.1:7474/browser/).StatusCode
+200
+**********************
+Windows PowerShell transcript end
+End time: 20261201001509
+**********************

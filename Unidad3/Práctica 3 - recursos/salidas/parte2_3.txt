@@ -1,0 +1,48 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001310
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c02.txt -Titulo Windows PowerShell - 02_red_volumenes -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\parte2_3.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_10b6ee7b-3bf6-4aeb-8e1f-a0fc9343ca70.txt -Ancho 120 -Alto 30
+Process ID: 13008
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman network ls
+NETWORK ID    NAME             DRIVER
+c99a0d479561  neo4j-cluster    bridge
+2f259bab93aa  podman           bridge
+7a9ac920222f  reto1_default    bridge
+bfaa8530d2b6  tickets_default  bridge
+80736b92b377  u3_default       bridge
+PS C:\nosql\u3p3>
+podman network inspect neo4j-cluster --format "Red: {{.Name}} | Subred: {{range .Subnets}}{{.Subnet}} gateway {{.Gateway}}{{end}} | DNS: {{.DNSEnabled}}"
+Red: neo4j-cluster | Subred: 10.89.2.0/24 gateway 10.89.2.1 | DNS: true
+PS C:\nosql\u3p3>
+podman volume create neo4j-1-data
+neo4j-1-data
+PS C:\nosql\u3p3>
+podman volume create neo4j-2-data
+neo4j-2-data
+PS C:\nosql\u3p3>
+podman volume create neo4j-3-data
+neo4j-3-data
+PS C:\nosql\u3p3>
+podman volume ls --filter name=neo4j-
+DRIVER      VOLUME NAME
+local       neo4j-1-data
+local       neo4j-2-data
+local       neo4j-3-data
+**********************
+Windows PowerShell transcript end
+End time: 20261201001313
+**********************

@@ -1,0 +1,6 @@
+podman stop neo4j-1
+podman ps --filter name=neo4j-[123]$ --format "table {{.Names}}\t{{.Status}}"
+do { Start-Sleep 2; $w = podman exec neo4j-2 cypher-shell -u neo4j -p password123 -d system --format plain 'SHOW DATABASE universidad YIELD address, writer WHERE writer RETURN address' 2>$null } until ($w -match 'neo4j-[23]')
+podman exec -i neo4j-2 cypher-shell -u neo4j -p password123 -d system 'SHOW DATABASE universidad YIELD address, role, writer, currentStatus RETURN address, role, writer, currentStatus'
+podman exec -i neo4j-2 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1003, nombre: 'Pedro'})"
+podman exec -i neo4j-3 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'

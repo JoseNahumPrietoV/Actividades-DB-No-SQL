@@ -1,0 +1,122 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201002250
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c14.txt -Titulo Windows PowerShell - 14_dos_nodos_caidos -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\pregunta6.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_969bcc41-1a30-4ecb-ac6b-c7ac838d549f.txt -Ancho 120 -Alto 30
+Process ID: 8580
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman stop neo4j-2 neo4j-3
+neo4j-2
+neo4j-3
+PS C:\nosql\u3p3>
+podman ps --filter name=neo4j-[123]$ --format "table {{.Names}}\t{{.Status}}"
+NAMES       STATUS
+neo4j-1     Up 2 hours
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN count(a) AS alumnos'
+alumnos
+3
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1004, nombre: 'Ana'})"
+**********************
+Windows PowerShell transcript end
+End time: 20261201002359
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261201002406
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c15.txt -Titulo Windows PowerShell - 15_dos_nodos_recuperacion -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\pregunta6.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_bb0e16e9-aefe-48a7-8bd9-b356e6c36ef6.txt -Ancho 120 -Alto 30
+Process ID: 14324
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman start neo4j-2 neo4j-3
+neo4j-2
+neo4j-3
+PS C:\nosql\u3p3>
+do { Start-Sleep 3; $n = podman exec neo4j-1 cypher-shell -u neo4j -p password123 -d system --format plain 'SHOW DATABASE universidad YIELD currentStatus WHERE currentStatus = ''online'' RETURN count(*)' 2>$null | Select-Object -Last 1 } until ($n -eq '3')
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1004, nombre: 'Ana'})"
+PS C:\nosql\u3p3>
+podman exec -i neo4j-2 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'
+a.matricula, a.nombre
+1001, "Juan Perez"
+1002, "Maria Lopez"
+1003, "Pedro"
+1004, "Ana"
+1004, "Ana"
+PS C:\nosql\u3p3>
+podman ps --filter name=neo4j-[123]$ --format "table {{.Names}}\t{{.Status}}"
+NAMES       STATUS
+neo4j-1     Up 2 hours
+neo4j-2     Up 2 hours
+neo4j-3     Up 2 hours
+**********************
+Windows PowerShell transcript end
+End time: 20261201002503
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261201002534
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c16.txt -Titulo Windows PowerShell - 16_duplicado_restriccion -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\pregunta6.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_053fe0b2-275d-4d9c-9b9c-cf1ba3e51cfa.txt -Ancho 120 -Alto 30
+Process ID: 13988
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (a:Alumno {matricula: 1004}) RETURN elementId(a) AS id, a.nombre'
+id, a.nombre
+"4:6c3236ef-604a-4339-b34d-cfd23c2872f4:3", "Ana"
+"4:6c3236ef-604a-4339-b34d-cfd23c2872f4:19", "Ana"
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'MATCH (a:Alumno {matricula: 1004}) WITH a ORDER BY elementId(a) SKIP 1 DETACH DELETE a RETURN count(*) AS duplicados_borrados'
+duplicados_borrados
+1
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad 'CREATE CONSTRAINT alumno_matricula IF NOT EXISTS FOR (a:Alumno) REQUIRE a.matricula IS UNIQUE'
+PS C:\nosql\u3p3>
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1004, nombre: 'Ana'})"
+PS C:\nosql\u3p3>
+podman exec -i neo4j-3 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre ORDER BY a.matricula'
+a.matricula, a.nombre
+1001, "Juan Perez"
+1002, "Maria Lopez"
+1003, "Pedro"
+1004, "Ana"
+**********************
+Windows PowerShell transcript end
+End time: 20261201002558
+**********************

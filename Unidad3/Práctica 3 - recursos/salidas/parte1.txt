@@ -1,0 +1,32 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201001301
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\Projects\Actividades-DB-No-SQL\Plantilla\capturas_consola\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\comandos\c01.txt -Titulo Windows PowerShell - 01_podman -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 3 - recursos\salidas\parte1.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_c7ef01b7-dd5b-4b4e-bc9f-e64b164ea200.txt -Ancho 120 -Alto 30
+Process ID: 12892
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p3>
+podman --version
+podman version 5.8.10
+PS C:\nosql\u3p3>
+podman info --format "Servidor: {{.Host.Hostname}} | SO: {{.Host.Distribution.Distribution}} | Kernel: {{.Host.Kernel}} | CPUs: {{.Host.CPUs}} | RAM: {{.Host.MemTotal}} bytes | Podman servidor: {{.Version.Version}}"
+Servidor: violet1221 | SO: omarchy | Kernel: 7.3.5-2-cachyos | CPUs: 8 | RAM: 16444112896 bytes | Podman servidor: 6.1.4
+PS C:\nosql\u3p3>
+podman system connection list
+Name        URI                                                                 Identity                         Default     ReadWrite
+linux       ssh://danielmorales@172.22.0.1:22/run/user/1000/podman/podman.sock  C:\Users\daniel\.ssh\id_ed25519  true        true
+**********************
+Windows PowerShell transcript end
+End time: 20261201001305
+**********************

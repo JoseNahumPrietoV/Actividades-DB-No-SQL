@@ -1,0 +1,1 @@
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 'SHOW DATABASES'

@@ -1,0 +1,5 @@
+podman start neo4j-2 neo4j-3
+do { Start-Sleep 3; $n = podman exec neo4j-1 cypher-shell -u neo4j -p password123 -d system --format plain 'SHOW DATABASE universidad YIELD currentStatus WHERE currentStatus = ''online'' RETURN count(*)' 2>$null | Select-Object -Last 1 } until ($n -eq '3')
+podman exec -i neo4j-1 cypher-shell -u neo4j -p password123 -d universidad "CREATE (:Alumno {matricula: 1004, nombre: 'Ana'})"
+podman exec -i neo4j-2 cypher-shell -a bolt://localhost:7687 -u neo4j -p password123 -d universidad 'MATCH (a:Alumno) RETURN a.matricula, a.nombre'
+podman ps --filter name=neo4j-[123]$ --format "table {{.Names}}\t{{.Status}}"
