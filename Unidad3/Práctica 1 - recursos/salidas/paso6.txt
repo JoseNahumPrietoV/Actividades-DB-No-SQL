@@ -1,0 +1,146 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130233611
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p6a.txt -Titulo Windows PowerShell - 09_paso6_lacteos -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso6.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_60a7a8bf-392d-4647-859d-47e74759c028.txt -Ancho 120 -Alto 20
+Process ID: 3508
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'MATCH (p:Product)-[:PART_OF]->(:Category {categoryName: ''Dairy Products''}) RETURN p.productName AS producto, p.unitPrice AS precio ORDER BY precio DESC'
+producto, precio
+"Raclette Courdavault", 55.0
+"Queso Manchego La Pastora", 38.0
+"Gudbrandsdalsost", 36.0
+"Mozzarella di Giovanni", 34.8
+"Camembert Pierrot", 34.0
+"Mascarpone Fabioli", 32.0
+"Flotemysost", 21.5
+"Queso Cabrales", 21.0
+"Gorgonzola Telino", 12.5
+"Geitost", 2.5
+**********************
+Windows PowerShell transcript end
+End time: 20261130233615
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261130233620
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p6q1.txt -Titulo Windows PowerShell - 10_paso6_q1 -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso6.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_10080358-2ae0-4e79-81a0-fc6bbea6d455.txt -Ancho 120 -Alto 24
+Process ID: 5040
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+Get-Content q1.cypher -Encoding UTF8
+// q1.cypher: 5 clientes que más han comprado
+MATCH (c:Customer)-[:PURCHASED]->(o:Order)-[d:ORDERS]->(p:Product)
+WITH c, sum(d.quantity * toFloat(d.unitPrice) * (1 - toFloat(d.discount))) AS total, count(DISTINCT o) AS pedidos
+RETURN c.companyName AS cliente, c.country AS pais, pedidos, round(total, 2) AS totalCompras
+ORDER BY totalCompras DESC LIMIT 5;
+PS C:\nosql\u3p1>
+Get-Content q1.cypher -Encoding UTF8 | podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1
+cliente, pais, pedidos, totalCompras
+"QUICK-Stop", "Germany", 28, 110277.3
+"Ernst Handel", "Austria", 30, 104874.98
+"Save-a-lot Markets", "USA", 31, 104361.95
+"Rattlesnake Canyon Grocery", "USA", 18, 51097.8
+"Hungry Owl All-Night Grocers", "Ireland", 19, 49979.91
+**********************
+Windows PowerShell transcript end
+End time: 20261130233625
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261130233630
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p6q2.txt -Titulo Windows PowerShell - 11_paso6_q2 -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso6.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_1e62e0c9-cfad-4d4d-a6da-7af51d186b14.txt -Ancho 120 -Alto 24
+Process ID: 4908
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+Get-Content q2.cypher -Encoding UTF8
+// q2.cypher: proveedores con más categorías distintas
+MATCH (s:Supplier)-[:SUPPLIES]->(:Product)-[:PART_OF]->(c:Category)
+RETURN s.companyName AS proveedor, collect(DISTINCT c.categoryName) AS categorias
+ORDER BY size(categorias) DESC, proveedor LIMIT 5;
+PS C:\nosql\u3p1>
+Get-Content q2.cypher -Encoding UTF8 | podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1
+proveedor, categorias
+"Pavlova", ["Beverages", "Condiments", "Confections", "Meat/Poultry", "Seafood"]
+"Plutzer Lebensmittelgroßmärkte AG", ["Beverages", "Condiments", "Grains/Cereals", "Meat/Poultry", "Produce"]
+"G'day", ["Grains/Cereals", "Meat/Poultry", "Produce"]
+"Leka Trading", ["Beverages", "Condiments", "Grains/Cereals"]
+"Mayumi's", ["Condiments", "Produce", "Seafood"]
+**********************
+Windows PowerShell transcript end
+End time: 20261130233635
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261130233640
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p6q3.txt -Titulo Windows PowerShell - 12_paso6_q3 -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso6.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_58847dc1-4da4-426e-bb60-3e7b984e49d5.txt -Ancho 120 -Alto 24
+Process ID: 5392
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+Get-Content q3.cypher -Encoding UTF8
+// q3.cypher: productos que también compran los clientes de Chai
+MATCH (:Product {productName: 'Chai'})<-[:ORDERS]-(:Order)<-[:PURCHASED]-(c:Customer)
+      -[:PURCHASED]->(:Order)-[:ORDERS]->(otro:Product)
+WHERE otro.productName <> 'Chai'
+RETURN otro.productName AS producto, count(DISTINCT c) AS clientes
+ORDER BY clientes DESC, producto LIMIT 5;
+PS C:\nosql\u3p1>
+Get-Content q3.cypher -Encoding UTF8 | podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1
+producto, clientes
+"Camembert Pierrot", 18
+"Guaraná Fantástica", 17
+"Raclette Courdavault", 17
+"Pâté chinois", 16
+"Gnocchi di nonna Alice", 15
+**********************
+Windows PowerShell transcript end
+End time: 20261130233645
+**********************

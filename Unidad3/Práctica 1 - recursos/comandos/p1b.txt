@@ -1,0 +1,3 @@
+﻿Get-ChildItem northwind\import\*.csv | ForEach-Object { "{0,6}  {1}" -f (Get-Content $_).Count, $_.Name }
+Get-Content northwind\import\orders.csv -TotalCount 3 -Encoding UTF8
+Get-Content northwind\import\order-details.csv -TotalCount 3 -Encoding UTF8

@@ -1,0 +1,36 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130235033
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p7.txt -Titulo Windows PowerShell - 14_limpieza -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\limpieza.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_14028d0d-2319-4378-8c42-59f8e13ebb46.txt -Ancho 120 -Alto 16
+Process ID: 6752
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+podman rm -f neo4j-northwind
+neo4j-northwind
+PS C:\nosql\u3p1>
+podman volume rm northwind-import
+northwind-import
+PS C:\nosql\u3p1>
+Remove-Item import.tar
+PS C:\nosql\u3p1>
+podman ps -a --filter name=neo4j-northwind
+CONTAINER ID  IMAGE       COMMAND     CREATED     STATUS      PORTS       NAMES
+PS C:\nosql\u3p1>
+podman volume ls --filter name=northwind-import
+DRIVER      VOLUME NAME
+**********************
+Windows PowerShell transcript end
+End time: 20261130235041
+**********************

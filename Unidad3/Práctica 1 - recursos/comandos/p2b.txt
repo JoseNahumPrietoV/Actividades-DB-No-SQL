@@ -1,0 +1,3 @@
+podman logs --tail 4 neo4j-northwind
+git -C northwind log -1 --format='%h %ad %s' --date=short
+podman exec neo4j-northwind cypher-shell -u neo4j -p Practica1 'CALL dbms.components() YIELD name, versions, edition RETURN name, versions, edition'

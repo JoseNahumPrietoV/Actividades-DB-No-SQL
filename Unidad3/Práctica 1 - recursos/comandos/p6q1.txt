@@ -1,0 +1,2 @@
+Get-Content q1.cypher -Encoding UTF8
+Get-Content q1.cypher -Encoding UTF8 | podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1

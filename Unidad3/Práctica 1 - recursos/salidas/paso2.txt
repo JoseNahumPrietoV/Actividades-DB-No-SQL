@@ -1,0 +1,84 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130233100
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p2a.txt -Titulo Windows PowerShell - 03_paso2_contenedor -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso2.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_8cd0341c-88a2-4bde-8f3d-73baaca21bb8.txt -Ancho 120 -Alto 30
+Process ID: 10752
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+tar -cf import.tar -C northwind\import (Get-ChildItem northwind\import\*.csv).Name
+PS C:\nosql\u3p1>
+podman volume create northwind-import
+northwind-import
+PS C:\nosql\u3p1>
+podman volume import northwind-import import.tar
+PS C:\nosql\u3p1>
+podman run -d --name neo4j-northwind -p 7474:7474 -p 7687:7687 -e NEO4J_AUTH=neo4j/Practica1 -v northwind-import:/import:ro docker.io/library/neo4j:5-community
+2183574079a873961b3824e631f9dbf58985a17cace7431cfe38a9b55eeebeae
+PS C:\nosql\u3p1>
+podman ps --filter name=neo4j-northwind
+CONTAINER ID  IMAGE                                COMMAND     CREATED      STATUS      PORTS                                                     NAMES
+2183574079a8  docker.io/library/neo4j:5-community  neo4j       2 hours ago  Up 2 hours  0.0.0.0:7474->7474/tcp, 0.0.0.0:7687->7687/tcp, 7473/tcp  neo4j-northwind
+PS C:\nosql\u3p1>
+podman exec neo4j-northwind ls /import
+categories.csv
+customers.csv
+employee-territories.csv
+employees.csv
+order-details.csv
+orders.csv
+products.csv
+regions.csv
+shippers.csv
+suppliers.csv
+territories.csv
+**********************
+Windows PowerShell transcript end
+End time: 20261130233103
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261130233135
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p2b.txt -Titulo Windows PowerShell - 04_paso2_version -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso2.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_42c3d5bf-b127-4c4f-bb53-efed93c794ba.txt -Ancho 120 -Alto 22
+Process ID: 13148
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+podman logs --tail 4 neo4j-northwind
+2026-12-01 05:31:23.962+0000 INFO  id: 58F58062DF864758C96FCEA9A73F7DF6A679E896B4F635F4597CB175933FEF1B
+2026-12-01 05:31:23.963+0000 INFO  name: system
+2026-12-01 05:31:23.963+0000 INFO  creationDate: 2026-12-01T05:31:19.086Z
+2026-12-01 05:31:23.963+0000 INFO  Started.
+PS C:\nosql\u3p1>
+git -C northwind log -1 --format='%h %ad %s' --date=short
+56ee050 2026-06-12 added 2026.05 dump
+PS C:\nosql\u3p1>
+podman exec neo4j-northwind cypher-shell -u neo4j -p Practica1 'CALL dbms.components() YIELD name, versions, edition RETURN name, versions, edition'
+name, versions, edition
+"Neo4j Kernel", ["5.26.32"], "community"
+**********************
+Windows PowerShell transcript end
+End time: 20261130233143
+**********************

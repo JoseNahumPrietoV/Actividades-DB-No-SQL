@@ -1,0 +1,80 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130233542
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p5a.txt -Titulo Windows PowerShell - 07_paso5_conteos -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso5.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_54c85562-5c1d-4567-aea7-adb8f614ad7f.txt -Ancho 120 -Alto 22
+Process ID: 1816
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'MATCH (n) RETURN labels(n)[0] AS etiqueta, count(*) AS nodos ORDER BY nodos DESC'
+etiqueta, nodos
+"Order", 830
+"Customer", 91
+"Product", 77
+"Supplier", 29
+"Category", 8
+PS C:\nosql\u3p1>
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'MATCH ()-[r]->() RETURN type(r) AS relacion, count(*) AS total ORDER BY total DESC'
+relacion, total
+"ORDERS", 2155
+"PURCHASED", 830
+"PART_OF", 77
+"SUPPLIES", 77
+**********************
+Windows PowerShell transcript end
+End time: 20261130233550
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261130233555
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p5b.txt -Titulo Windows PowerShell - 08_paso5_modelo -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso5.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_b05d346c-3f3e-4600-b51c-910c383b5a36.txt -Ancho 120 -Alto 30
+Process ID: 5180
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'SHOW CONSTRAINTS YIELD name, labelsOrTypes, properties RETURN name, labelsOrTypes, properties'
+name, labelsOrTypes, properties
+"Category_categoryID", ["Category"], ["categoryID"]
+"Customer_customerID", ["Customer"], ["customerID"]
+"Order_orderID", ["Order"], ["orderID"]
+"Product_productID", ["Product"], ["productID"]
+"Supplier_supplierID", ["Supplier"], ["supplierID"]
+PS C:\nosql\u3p1>
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'MATCH (a)-[r]->(b) RETURN DISTINCT labels(a)[0] AS origen, type(r) AS relacion, labels(b)[0] AS destino'
+origen, relacion, destino
+"Product", "PART_OF", "Category"
+"Supplier", "SUPPLIES", "Product"
+"Customer", "PURCHASED", "Order"
+"Order", "ORDERS", "Product"
+PS C:\nosql\u3p1>
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'MATCH (o:Order {orderID: ''10248''})-[d:ORDERS]->(p:Product) RETURN o.orderID AS pedido, p.productName AS producto, d.quantity AS cantidad'
+pedido, producto, cantidad
+"10248", "Singaporean Hokkien Fried Mee", 10
+"10248", "Queso Cabrales", 12
+"10248", "Mozzarella di Giovanni", 5
+**********************
+Windows PowerShell transcript end
+End time: 20261130233606
+**********************

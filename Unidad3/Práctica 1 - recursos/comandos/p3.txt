@@ -1,0 +1,2 @@
+(Get-Content northwind\scripts\northwind.cypher) -replace 'https://data.neo4j.com/northwind/','file:///' | Set-Content northwind.cypher
+Select-String -Pattern 'LOAD CSV' northwind.cypher

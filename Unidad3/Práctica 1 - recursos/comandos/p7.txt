@@ -1,0 +1,5 @@
+podman rm -f neo4j-northwind
+podman volume rm northwind-import
+Remove-Item import.tar
+podman ps -a --filter name=neo4j-northwind
+podman volume ls --filter name=northwind-import

@@ -1,0 +1,91 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130233025
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p1a.txt -Titulo Windows PowerShell - 01_paso1_datos -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso1.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_b84cb0a0-2fcf-47c3-b165-a26486936f35.txt -Ancho 120 -Alto 24
+Process ID: 10408
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+git -C northwind config --get core.autocrlf
+false
+PS C:\nosql\u3p1>
+git -C northwind log -1 --format='%h %ad %s' --date=short
+56ee050 2026-06-12 added 2026.05 dump
+PS C:\nosql\u3p1>
+Get-ChildItem northwind\import\*.csv | Select-Object Name, Length
+
+Name                     Length
+----                     ------
+categories.csv             2465
+customers.csv             11889
+employee-territories.csv    415
+employees.csv              6161
+order-details.csv         44378
+orders.csv               132885
+products.csv               4475
+regions.csv                  69
+shippers.csv                126
+suppliers.csv              4229
+territories.csv             965
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261130233026
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261130233031
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p1b.txt -Titulo Windows PowerShell - 02_paso1_conteos -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso1.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_857d5f5e-4c14-4c25-b4d7-26a33c939d49.txt -Ancho 120 -Alto 26
+Process ID: 6588
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+Get-ChildItem northwind\import\*.csv | ForEach-Object { "{0,6}  {1}" -f (Get-Content $_).Count, $_.Name }
+     9  categories.csv
+    92  customers.csv
+    50  employee-territories.csv
+    10  employees.csv
+  2156  order-details.csv
+   831  orders.csv
+    78  products.csv
+     5  regions.csv
+     4  shippers.csv
+    30  suppliers.csv
+    54  territories.csv
+PS C:\nosql\u3p1>
+Get-Content northwind\import\orders.csv -TotalCount 3 -Encoding UTF8
+orderID,customerID,employeeID,orderDate,requiredDate,shippedDate,shipVia,freight,shipName,shipAddress,shipCity,shipRegion,shipPostalCode,shipCountry
+10248,VINET,5,1996-07-04 00:00:00.000,1996-08-01 00:00:00.000,1996-07-16 00:00:00.000,3,32.38,Vins et alcools Chevalier,59 rue de l'Abbaye,Reims,NULL,51100,France
+10249,TOMSP,6,1996-07-05 00:00:00.000,1996-08-16 00:00:00.000,1996-07-10 00:00:00.000,1,11.61,Toms Spezialitäten,Luisenstr. 48,Münster,NULL,44087,Germany
+PS C:\nosql\u3p1>
+Get-Content northwind\import\order-details.csv -TotalCount 3 -Encoding UTF8
+orderID,productID,unitPrice,quantity,discount
+10248,11,14.00,12,0
+10248,42,9.80,10,0
+**********************
+Windows PowerShell transcript end
+End time: 20261130233032
+**********************

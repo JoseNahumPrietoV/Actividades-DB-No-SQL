@@ -1,0 +1,77 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130233355
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p4.txt -Titulo Windows PowerShell - 06_paso4_importar -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso4.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_28de9ead-1888-4e5c-a804-3e9a40e30035.txt -Ancho 120 -Alto 42
+Process ID: 12824
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+Measure-Command { Get-Content northwind.cypher | podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 --format verbose | Out-Default }
+0 rows
+ready to start consuming query after 41 ms, results consumed after another 0 ms
+0 rows
+ready to start consuming query after 7 ms, results consumed after another 0 ms
+0 rows
+ready to start consuming query after 9 ms, results consumed after another 0 ms
+0 rows
+ready to start consuming query after 9 ms, results consumed after another 0 ms
+0 rows
+ready to start consuming query after 9 ms, results consumed after another 0 ms
+0 rows
+ready to start consuming query after 34 ms, results consumed after another 0 ms
+Added 77 nodes, Set 1232 properties, Added 77 labels
+0 rows
+ready to start consuming query after 9 ms, results consumed after another 0 ms
+Added 8 nodes, Set 40 properties, Added 8 labels
+0 rows
+ready to start consuming query after 14 ms, results consumed after another 0 ms
+Added 29 nodes, Set 377 properties, Added 29 labels
+0 rows
+ready to start consuming query after 25 ms, results consumed after another 0 ms
+Created 77 relationships
+0 rows
+ready to start consuming query after 9 ms, results consumed after another 0 ms
+Created 77 relationships
+0 rows
+ready to start consuming query after 19 ms, results consumed after another 0 ms
+Added 91 nodes, Set 1092 properties, Added 91 labels
+0 rows
+ready to start consuming query after 151 ms, results consumed after another 0 ms
+Added 830 nodes, Set 12450 properties, Added 830 labels
+0 rows
+ready to start consuming query after 60 ms, results consumed after another 0 ms
+Created 830 relationships
+0 rows
+ready to start consuming query after 383 ms, results consumed after another 0 ms
+Created 2155 relationships, Set 12930 properties
+
+
+Days              : 0
+Hours             : 0
+Minutes           : 0
+Seconds           : 4
+Milliseconds      : 905
+Ticks             : 49059133
+TotalDays         : 5.67814039351852E-05
+TotalHours        : 0.00136275369444444
+TotalMinutes      : 0.0817652216666667
+TotalSeconds      : 4.9059133
+TotalMilliseconds : 4905.9133
+
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261130233401
+**********************

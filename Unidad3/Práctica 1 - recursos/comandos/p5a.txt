@@ -1,0 +1,2 @@
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'MATCH (n) RETURN labels(n)[0] AS etiqueta, count(*) AS nodos ORDER BY nodos DESC'
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'MATCH ()-[r]->() RETURN type(r) AS relacion, count(*) AS total ORDER BY total DESC'

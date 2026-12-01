@@ -1,0 +1,35 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130233211
+Username: WIN-5AICJM9CKEH\daniel
+RunAs User: WIN-5AICJM9CKEH\daniel
+Configuration Name: 
+Machine: WIN-5AICJM9CKEH (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File C:\Users\daniel\AppData\Local\Temp\claude\03ea5b0048400e3a\e08774e8-46f1-43fe-9d41-a1318896e16f\scratchpad\ejecutar.ps1 -Lista C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\comandos\p3.txt -Titulo Windows PowerShell - 05_paso3_script -Log C:\Users\daniel\Projects\Actividades-DB-No-SQL\Unidad3\Práctica 1 - recursos\salidas\paso3.txt -Listo C:\Users\daniel\AppData\Local\Temp\listo_b5c9ca39-3886-462f-bf54-3c61c652ba9c.txt -Ancho 120 -Alto 20
+Process ID: 2612
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS C:\nosql\u3p1>
+(Get-Content northwind\scripts\northwind.cypher) -replace 'https://data.neo4j.com/northwind/','file:///' | Set-Content northwind.cypher
+PS C:\nosql\u3p1>
+Select-String -Pattern 'LOAD CSV' northwind.cypher
+
+northwind.cypher:7:LOAD CSV WITH HEADERS FROM "file:///products.csv" AS row
+northwind.cypher:14:LOAD CSV WITH HEADERS FROM "file:///categories.csv" AS row
+northwind.cypher:18:LOAD CSV WITH HEADERS FROM "file:///suppliers.csv" AS row
+northwind.cypher:30:LOAD CSV WITH HEADERS FROM "file:///customers.csv" AS row
+northwind.cypher:34:LOAD CSV WITH HEADERS FROM "file:///orders.csv" AS row
+northwind.cypher:42:LOAD CSV WITH HEADERS FROM "file:///order-details.csv" AS row
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261130233211
+**********************

@@ -1,0 +1,3 @@
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'SHOW CONSTRAINTS YIELD name, labelsOrTypes, properties RETURN name, labelsOrTypes, properties'
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'MATCH (a)-[r]->(b) RETURN DISTINCT labels(a)[0] AS origen, type(r) AS relacion, labels(b)[0] AS destino'
+podman exec -i neo4j-northwind cypher-shell -u neo4j -p Practica1 'MATCH (o:Order {orderID: ''10248''})-[d:ORDERS]->(p:Product) RETURN o.orderID AS pedido, p.productName AS producto, d.quantity AS cantidad'
