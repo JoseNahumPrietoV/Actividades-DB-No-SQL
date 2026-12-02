@@ -1,0 +1,9 @@
+SET sesion:ana "activa" EX 60
+TTL sesion:ana
+HSET carrito:ana teclado 1 mouse 2
+HGETALL carrito:ana
+ZINCRBY mas_vendidos 8 mouse
+ZINCRBY mas_vendidos 5 teclado
+ZREVRANGE mas_vendidos 0 1 WITHSCORES
+TTL sesion:ana
+GET sesion:ana
