@@ -1,0 +1,48 @@
+x-neo4j-env: &neo4j-env
+  NEO4J_ACCEPT_LICENSE_AGREEMENT: "yes"
+  NEO4J_AUTH: neo4j/Password123
+  NEO4J_server_memory_heap_initial__size: 512m
+  NEO4J_server_memory_heap_max__size: 512m
+  NEO4J_server_memory_pagecache_size: 256m
+  NEO4J_initial_dbms_default__primaries__count: "3"
+  NEO4J_dbms_cluster_discovery_endpoints: server1:5000,server2:5000,server3:5000
+  NEO4J_server_default__listen__address: 0.0.0.0
+
+services:
+  server1:
+    image: docker.io/library/neo4j:5.26-enterprise
+    hostname: server1
+    ports: ["7474:7474", "7687:7687"]
+    volumes: ["server1_data:/data"]
+    environment:
+      <<: *neo4j-env
+      NEO4J_server_default__advertised__address: server1
+      NEO4J_server_bolt_advertised__address: localhost:7687
+      NEO4J_server_http_advertised__address: localhost:7474
+
+  server2:
+    image: docker.io/library/neo4j:5.26-enterprise
+    hostname: server2
+    ports: ["7475:7474", "7688:7687"]
+    volumes: ["server2_data:/data"]
+    environment:
+      <<: *neo4j-env
+      NEO4J_server_default__advertised__address: server2
+      NEO4J_server_bolt_advertised__address: localhost:7688
+      NEO4J_server_http_advertised__address: localhost:7475
+
+  server3:
+    image: docker.io/library/neo4j:5.26-enterprise
+    hostname: server3
+    ports: ["7476:7474", "7689:7687"]
+    volumes: ["server3_data:/data"]
+    environment:
+      <<: *neo4j-env
+      NEO4J_server_default__advertised__address: server3
+      NEO4J_server_bolt_advertised__address: localhost:7689
+      NEO4J_server_http_advertised__address: localhost:7476
+
+volumes:
+  server1_data:
+  server2_data:
+  server3_data:
