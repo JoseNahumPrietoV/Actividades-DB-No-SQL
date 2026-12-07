@@ -1,0 +1,26 @@
+{
+  "name": "piolinnosql",
+  "version": "1.0.0",
+  "description": "Sistema de comandas de la Taquería Piolín sobre MongoDB Atlas (base taqueria_nosql)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "verificar": "node tools/verificar.js",
+    "indices": "node tools/crear-indices.js",
+    "passwords": "node tools/migrar-passwords.js",
+    "duplicados": "node tools/reporte-duplicados.js"
+  },
+  "engines": { "node": ">=20" },
+  "author": "Jesús Castellanos Portugal",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.12.0"
+  }
+}

@@ -1,0 +1,4 @@
+[{"id":1, "id_orden":1, "id_bebida":2, "cantidad":1, "precio_unitario":35.0, "notas":"Sin hielo"},
+ {"id":2, "id_orden":2, "id_bebida":1, "cantidad":1, "precio_unitario":20.0, "notas":"Bien fria"},
+ {"id":3, "id_orden":3, "id_bebida":4, "cantidad":1, "precio_unitario":35.0, "notas":"Para compartir"},
+ {"id":4, "id_orden":4, "id_bebida":3, "cantidad":2, "precio_unitario":20.0, "notas":"Con hielo"}]

@@ -1,0 +1,4 @@
+[{"id":1, "id_mesa":1, "id_usuario":1, "fecha_hora":"2026-10-14 00:43:49", "estado":"pagada", "total":116.0},
+ {"id":2, "id_mesa":2, "id_usuario":2, "fecha_hora":"2026-10-14 00:43:49", "estado":"en_preparacion", "total":82.0},
+ {"id":3, "id_mesa":3, "id_usuario":2, "fecha_hora":"2026-10-14 00:43:49", "estado":"pendiente", "total":95.0},
+ {"id":4, "id_mesa":4, "id_usuario":1, "fecha_hora":"2026-10-14 00:43:49", "estado":"servida", "total":140.0}]

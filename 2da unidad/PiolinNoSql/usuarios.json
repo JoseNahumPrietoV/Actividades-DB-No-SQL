@@ -1,0 +1,2 @@
+[{"id":1, "nombre":"Carlos Administrador", "correo":"admin@taqueria.com", "password_hash":"hash_password_admin", "rol":"administrador", "activo":1, "fecha_registro":"2026-10-14 00:13:19"},
+ {"id":2, "nombre":"Ana Mesera", "correo":"ana@taqueria.com", "password_hash":"hash_password_mesero", "rol":"mesero", "activo":1, "fecha_registro":"2026-10-14 00:13:19"}]

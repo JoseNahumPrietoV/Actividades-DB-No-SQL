@@ -1,0 +1,6 @@
+[{"id":1, "id_orden":1, "id_taco":1, "cantidad":3, "precio_unitario":18.0, "notas":"Con todo, bien dorado"},
+ {"id":2, "id_orden":1, "id_taco":2, "cantidad":1, "precio_unitario":22.0, "notas":"Sin cebolla"},
+ {"id":3, "id_orden":2, "id_taco":3, "cantidad":2, "precio_unitario":25.0, "notas":"Con copia"},
+ {"id":4, "id_orden":3, "id_taco":4, "cantidad":3, "precio_unitario":20.0, "notas":"Con mucho limon"},
+ {"id":5, "id_orden":4, "id_taco":1, "cantidad":5, "precio_unitario":18.0, "notas":"Para llevar"},
+ {"id":6, "id_orden":4, "id_taco":5, "cantidad":2, "precio_unitario":20.0, "notas":"Sin salsa"}]

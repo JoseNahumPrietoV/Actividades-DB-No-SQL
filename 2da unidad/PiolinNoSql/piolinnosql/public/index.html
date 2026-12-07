@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taquería Piolín · Acceso</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="login">
+    <section class="arte">
+      <div class="marca"><div class="ic">P</div><div><b>Taquería Piolín</b><small>Sistema de comandas</small></div></div>
+      <h1>Tacos al momento,<br><span>comandas sin papel.</span></h1>
+      <p>Toma órdenes por mesa, mándalas a cocina y cobra desde el mismo lugar. Todo se guarda en MongoDB Atlas, en la base <b>taqueria_nosql</b>.</p>
+      <div class="chips"><span class="chip">Node.js + Express</span><span class="chip">MongoDB Atlas</span><span class="chip">JWT + bcrypt</span><span class="chip">Render</span></div>
+    </section>
+    <section class="forma">
+      <form class="tarjeta" id="formLogin" autocomplete="on">
+        <h2>Iniciar sesión</h2>
+        <p class="sub">Entra con tu correo del personal.</p>
+        <label for="correo">Correo</label>
+        <input id="correo" type="email" required placeholder="ana@taqueria.com" autocomplete="username">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" required placeholder="••••••••" autocomplete="current-password">
+        <button class="btn prim ancho" type="submit">Entrar</button>
+        <div class="error" id="error"></div>
+      </form>
+    </section>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
