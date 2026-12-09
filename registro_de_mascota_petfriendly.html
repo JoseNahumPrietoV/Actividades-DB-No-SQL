@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de mascota — PetFriendly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'turquoise-bright': '#29A195',
+        'turquoise-soft': '#B3FFF3',
+        'turquoise-tint': '#E6F4F0',
+        'orange-bright': '#EC6A06',
+        'orange-soft': '#FFEDE6',
+        'orange-tint': '#FFDBCA',
+        'light-primary': '#00685F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#008378',
+        'light-on-primary-container': '#F4FFFC',
+        'light-secondary': '#9D4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD761A',
+        'light-on-secondary-container': '#5C2400',
+        'light-tertiary': '#924628',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B05E3D',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#D8E5E2',
+        'light-on-surface-variant': '#3D4947',
+        'light-outline': '#6D7A77',
+        'light-outline-variant': '#BCC9C6',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#6BD8CB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header with playful paw-print details -->
+    <header class="relative overflow-hidden bg-light-primary text-light-on-primary px-page-margin pt-gutter-xl pb-gutter-xl rounded-b-xl shadow-sm">
+      <!-- Decorative paw prints (huellitas) -->
+      <div class="pointer-events-none select-none absolute -right-2 -top-2 opacity-20 flex items-center gap-gutter-sm rotate-12" aria-hidden="true">
+        <span class="material-symbols-outlined text-display-lg text-turquoise-soft" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+      </div>
+      <div class="pointer-events-none select-none absolute right-14 bottom-2 opacity-25 -rotate-12" aria-hidden="true">
+        <span class="material-symbols-outlined text-headline-lg text-orange-tint" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+      </div>
+
+      <div class="relative z-10 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-orange-soft text-light-secondary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+          </div>
+          <div>
+            <span class="font-headline text-title-md text-turquoise-soft block" data-design-text-token="title-md">PetFriendly</span>
+            <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Baño &amp; estética</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ayuda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-turquoise-bright transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turquoise-soft">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+        </button>
+      </div>
+
+      <div class="relative z-10 mt-gutter-md flex flex-col gap-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-primary text-balance">Registra a tu mascota</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container text-pretty">Cuéntanos sobre tu peludo para consentirlo en su próxima cita.</p>
+      </div>
+    </header>
+
+    <!-- Main Registration Form -->
+    <main class="flex-1 px-page-margin pt-gutter-xl flex flex-col gap-gutter-xl">
+
+      <form id="pet-registration-form" class="flex flex-col gap-gutter-xl" novalidate>
+
+        <!-- Section 1: Pet Details Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-full bg-orange-soft text-light-secondary flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+              </span>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Datos de tu mascota</h2>
+            </div>
+            <span class="material-symbols-outlined text-turquoise-bright text-title-md opacity-70" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+          </header>
+
+          <!-- Nombre de la mascota -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nombre de la mascota</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-gutter-md text-light-primary text-title-md pointer-events-none" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+              <input type="text" name="petName" required placeholder="Ej. Luna" class="w-full pl-11 pr-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-turquoise-soft transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- Especie (Perro o Gato) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Especie</span>
+            <div class="grid grid-cols-2 gap-gutter-md" role="radiogroup" aria-label="Especie de la mascota">
+
+              <!-- Perro (Selected by default) -->
+              <button type="button" data-species="Perro" aria-pressed="true" data-component-id="card-interactive-selected" data-component-type="card" data-component-variant="interactive" class="species-card p-gutter-md rounded-lg bg-turquoise-tint border-2 border-light-primary text-light-on-surface flex items-center justify-center gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="species-icon-wrap w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">sound_detection_dog_barking</span>
+                </span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Perro</span>
+              </button>
+
+              <!-- Gato -->
+              <button type="button" data-species="Gato" aria-pressed="false" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="species-card p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-orange-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="species-icon-wrap w-9 h-9 rounded-full bg-orange-soft text-light-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+                </span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Gato</span>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Raza & Edad in a clean 2-column grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- Raza -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Raza</span>
+              <input type="text" name="breed" required placeholder="Ej. Golden Retriever" class="w-full px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-turquoise-soft transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- Edad -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Edad</span>
+              <input type="text" name="age" required placeholder="Ej. 3 años" class="w-full px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-turquoise-soft transition-colors duration-state-change ease-state-change">
+            </label>
+          </div>
+        </article>
+
+        <!-- Section 2: Owner Contact Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-full bg-turquoise-tint text-light-primary flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+              </span>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Datos del dueño</h2>
+            </div>
+            <span class="material-symbols-outlined text-orange-bright text-title-md opacity-70" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+          </header>
+
+          <!-- Nombre del dueño -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nombre del dueño</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-gutter-md text-light-primary text-title-md pointer-events-none" aria-hidden="true">badge</span>
+              <input type="text" name="ownerName" required placeholder="Ej. Sofía Mendoza" class="w-full pl-11 pr-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-turquoise-soft transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- Teléfono -->
+          <div class="flex flex-col gap-gutter-xs w-full">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Teléfono</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-gutter-md text-light-secondary text-title-md pointer-events-none" aria-hidden="true">call</span>
+                <input type="tel" name="phone" inputmode="tel" required placeholder="Ej. 55 4829 1034" aria-describedby="phone-hint" class="w-full pl-11 pr-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:font-body placeholder:text-body-md placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-turquoise-soft transition-colors duration-state-change ease-state-change tabular-nums">
+              </div>
+            </label>
+            <span id="phone-hint" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Te enviaremos recordatorios de baño y estética.</span>
+          </div>
+        </article>
+
+        <!-- Feedback Banner (hidden until submit) -->
+        <div id="form-feedback" class="hidden p-gutter-md rounded-lg bg-turquoise-tint border border-light-primary text-light-on-surface flex items-center gap-gutter-sm" role="status">
+          <span class="material-symbols-outlined text-light-primary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <p id="form-feedback-text" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">¡Mascota registrada! Ya puedes agendar su cita.</p>
+        </div>
+
+        <!-- Primary CTA Button -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-secondary text-light-on-secondary shadow-md hover:bg-orange-bright active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Registrar mascota</span>
+        </button>
+
+      </form>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-gutter-sm py-gutter-sm shadow-lg">
+      <ul class="grid grid-cols-4 items-center gap-gutter-xs">
+        <li>
+          <a href="#inicio" class="nav-item flex flex-col items-center justify-center gap-gutter-xs py-1 rounded-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="#servicios" class="nav-item flex flex-col items-center justify-center gap-gutter-xs py-1 rounded-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">content_cut</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Servicios</span>
+          </a>
+        </li>
+        <li>
+          <a href="#citas" class="nav-item flex flex-col items-center justify-center gap-gutter-xs py-1 rounded-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Mis citas</span>
+          </a>
+        </li>
+        <li>
+          <a href="#perfil" aria-current="page" class="nav-item flex flex-col items-center justify-center gap-gutter-xs py-1 rounded-lg text-light-primary">
+            <span class="px-3 py-0.5 rounded-full bg-turquoise-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            </span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var speciesButtons = document.querySelectorAll('.species-card');
+      var selectedSpecies = 'Perro';
+
+      speciesButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedSpecies = btn.getAttribute('data-species');
+          speciesButtons.forEach(function (other) {
+            var isSelected = other === btn;
+            other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            var sub = other.querySelector('.species-sub');
+            var iconWrap = other.querySelector('.species-icon-wrap');
+
+            if (isSelected) {
+              other.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'hover:bg-orange-soft/50');
+              other.classList.add('bg-turquoise-tint', 'border-2', 'border-light-primary');
+              if (iconWrap) {
+                iconWrap.classList.remove('bg-orange-soft', 'text-light-secondary');
+                iconWrap.classList.add('bg-light-primary', 'text-light-on-primary');
+              }
+              if (sub) {
+                sub.textContent = 'Seleccionado';
+                sub.classList.remove('text-light-on-surface-variant');
+                sub.classList.add('text-light-primary');
+              }
+            } else {
+              other.classList.remove('bg-turquoise-tint', 'border-2', 'border-light-primary');
+              other.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'hover:bg-orange-soft/50');
+              if (iconWrap) {
+                iconWrap.classList.remove('bg-light-primary', 'text-light-on-primary');
+                iconWrap.classList.add('bg-orange-soft', 'text-light-secondary');
+              }
+              if (sub) {
+                sub.textContent = 'Elegir';
+                sub.classList.remove('text-light-primary');
+                sub.classList.add('text-light-on-surface-variant');
+              }
+            }
+          });
+        });
+      });
+
+      var form = document.getElementById('pet-registration-form');
+      var feedback = document.getElementById('form-feedback');
+      var feedbackText = document.getElementById('form-feedback-text');
+
+      if (form && feedback && feedbackText) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var petInput = form.querySelector('input[name="petName"]');
+          var petName = petInput && petInput.value.trim() ? petInput.value.trim() : 'tu mascota';
+          feedbackText.textContent = '¡' + petName + ' (' + selectedSpecies + ') ha sido registrado en PetFriendly!';
+          feedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
